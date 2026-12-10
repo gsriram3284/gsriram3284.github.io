@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9faf8">
+<meta name="description" content="Explore the quantum geometric tensor of ocean waves, from the topology of equatorial Kelvin and Yanai waves to the polarization metric of the rotating shallow water model.">
+<title>The quantum geometry of ocean waves · Wave Geometry</title>
+<style>
+:root{color-scheme:light;--ink:#122a40;--text:#304454;--muted:#536979;--line:#d4dede;--teal:#126a70;--blue:#185f9d;--orange:#b95834;--paper:#fbfcfa;--serif:"Baskervville","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:"Source Sans 3","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:30px}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{text-decoration:underline;color:#064d54}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #057fbb;outline-offset:4px}
+.wrap,.top-inner{width:min(1392px,90vw);margin-inline:auto}
+.top{background:var(--paper);border-bottom:1px solid var(--line)}
+.top-inner{height:73px;display:flex;align-items:center;gap:20px}
+.wordmark{display:flex;gap:12px;align-items:center;color:var(--ink);font-family:var(--serif);font-size:1.46rem;letter-spacing:-.055em;font-weight:600;text-decoration:none}
+.mark{display:inline-block;position:relative;width:29px;height:26px;font-family:Georgia,serif;font-size:2.5rem;line-height:.42;color:var(--teal);overflow:hidden;transform:rotate(-6deg);font-weight:400}
+.mark i{position:absolute;top:7px;left:1px;font-style:normal}
+.mastnote{border-left:1px solid #bdcbcb;padding-left:19px;color:var(--muted);font-size:.86rem}
+.top nav{margin-left:auto;display:flex;gap:28px;align-items:center}
+.top nav a{text-decoration:none;font-weight:550;font-size:.88rem}
+.article-link{color:var(--muted)}
+.paper-link{border:1px solid #b1c0c4;border-radius:5px;padding:8px 15px;display:flex;align-items:center;gap:10px;color:var(--ink)}
+.paper-link:hover,.reset:hover,.cover-foot button:hover{background:#e6eeed}
+.external{width:12px;height:12px;border:1.3px solid currentColor;border-radius:2px;position:relative;display:inline-block}
+.external:before{content:"";position:absolute;background:var(--paper);width:7px;height:7px;right:-2px;top:-2px}
+.external:after{content:"";width:5px;height:5px;position:absolute;right:0;top:0;border-right:1.4px solid currentColor;border-top:1.4px solid currentColor}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,4.5vw,80px);align-items:center;padding:clamp(42px,4.7vw,75px) 0}
+.kicker,.micro{text-transform:uppercase;letter-spacing:.14em;font:600 .76rem/1.5 var(--mono);color:var(--teal);letter-spacing:.125em}
+.hero .kicker{display:flex;align-items:center;gap:12px}
+.rule{height:2px;width:30px;background:var(--teal)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(3.6rem,5.35vw,5.6rem);line-height:1.015;letter-spacing:-.057em;max-width:12.8em;margin:23px 0 20px;text-wrap:balance}
+.deck{font-family:var(--serif);font-size:clamp(1.16rem,1.5vw,1.48rem);line-height:1.46;color:var(--text);max-width:31em}
+.byline{font-weight:550;font-size:.91rem;margin-top:25px}
+.byline span{font-weight:400;color:var(--muted)}
+.identifier{font: .8rem var(--mono);letter-spacing:.015em;display:inline-block;margin-top:7px;color:var(--muted);text-decoration:none}
+.cover{margin:0;position:relative;height:clamp(310px,27vw,410px);border:1px solid #b4d1d8;border-radius:8px;overflow:hidden;background:linear-gradient(145deg,#f0f9f7 4%,#e6f3f4 57%,#d1e9f0);isolation:isolate}
+.cover canvas{width:100%;height:100%;display:block}
+.cover-head,.cover-foot{position:absolute;z-index:1;left:22px;right:22px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.cover-head{top:16px;font:.75rem var(--mono);text-transform:uppercase;letter-spacing:.09em;color:#2a626e}
+.cover-head i{font-family:var(--serif);font-size:1.12rem;text-transform:none;letter-spacing:.02em}
+.cover-foot{bottom:14px;color:#355e6b;font:.78rem var(--mono)}
+.cover-foot button{display:flex;gap:8px;align-items:center;background:rgba(249,253,252,.92);border:1px solid #a8c6cd;border-radius:50px;pointer-events:auto;padding:5px 12px;color:#174a59;font:550 .82rem var(--sans);min-height:32px}
+.play-icon{width:0;height:0;border-left:7px solid #215d6d;border-top:4px solid transparent;border-bottom:4px solid transparent}
+[aria-pressed="true"]>.play-icon{width:8px;height:9px;border:0;border-left:3px solid;border-right:3px solid}
+.reading-wrap{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(160px,22%) minmax(0,1fr);gap:clamp(36px,6vw,94px);padding-top:42px}
+.contents{border-right:1px solid var(--line);padding-right:14px}
+.sticky{position:sticky;top:36px}
+.contents .micro{color:#526872;margin:0 0 17px}
+.contents nav{display:flex;flex-direction:column;gap:2px}
+.contents a{display:block;position:relative;padding:9px 0 9px 15px;font-size:.93rem;color:#536473;text-decoration:none;border-left:2px solid #d7e0e0;line-height:1.35}
+.contents a.active{color:#075c67;border-color:#0b7078;font-weight:650}
+.contents a:hover{background:#eaf2ef}
+article{max-width:850px;width:100%}
+article section{scroll-margin-top:12px;padding:0 0 45px;margin:0 0 42px;border-bottom:1px solid var(--line)}
+article section:last-child{margin-bottom:0;border-bottom:0}
+h2{font-size:clamp(2.05rem,3.3vw,3.25rem);line-height:1.08;letter-spacing:-.047em;margin:10px 0 18px;text-wrap:balance}
+article p{font:1.15rem/1.65 var(--serif);color:var(--text);max-width:73ch;margin:.75em 0}
+article i{font-family:var(--serif)}
+.formula{margin:1.1em 0;color:#173b55;font:1.35rem/1.7 "STIX Two Text","Cambria Math",Georgia,serif}
+.formula.centered{padding:14px 12px;background:#f0f5f3;border-left:2px solid #81aeb0}
+.formula.centered,.lines{padding-left:clamp(16px,3.2vw,38px)}
+.lines{display:flex;flex-direction:column}
+sub,sup{line-height:0;font-size:.72em}
+.over{border-top:1px solid}
+.eq-gap{display:inline-block;width:1.1em}
+.nowrap{display:inline-block}
+.lab{margin:24px 0 15px;padding:22px 24px 0;background:white;border:1px solid #c4d4d7;border-radius:8px;overflow:hidden;box-shadow:0 2px 5px #1e495606}
+.lab-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+.micro{font-size:.75rem;color:#3d6b72}
+h3{font-size:clamp(1.48rem,2.1vw,2.05rem);letter-spacing:-.035em;line-height:1.2;margin-top:4px}
+.reset{border:1px solid #c9d7d9;border-radius:5px;background:white;font-size:.86rem;color:var(--muted);padding:5px 11px}
+p.task,.side-read p,.side-read small,.readout,.legend,.choices,.controls,.inline-setting{font-family:var(--sans)}
+p.task{font-size:.95rem;line-height:1.55;margin:10px 0}
+.legend{display:flex;gap:8px 18px;flex-wrap:wrap;margin:16px 0 0}
+.key{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted)}
+.key:before{content:"";width:16px;border-top:3px solid var(--accent)}
+.key.dash:before{border-top-style:dashed}
+.blue{--accent:var(--blue)}.teal{--accent:var(--teal)}.orange{--accent:var(--orange)}
+.plot{height:235px;margin:4px 0 14px}
+.plot canvas,.sphere-plot canvas{width:100%;height:100%;display:block}
+.controls{display:grid;gap:16px;margin:12px 0 20px}
+.controls.two{grid-template-columns:1fr 1fr;gap:25px}
+.controls label{display:block;position:relative;color:var(--ink);font-weight:500;font-size:.93rem}
+.controls label i{font-size:1.04em}
+output{float:right;color:#115c69;font-family:var(--mono);font-size:.89rem;letter-spacing:-.03em}
+input[type="range"]{width:100%;margin:5px 0 0;accent-color:#196f79;display:block;cursor:pointer;height:24px}
+.readout{margin:0 -24px;padding:12px 24px;background:#edf5f3;color:#31535b;font-size:.9rem;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;min-height:46px;font-variant-numeric:tabular-nums}
+.readout b{color:#154b57;font-weight:650}
+.choices{display:flex;flex-wrap:wrap;gap:5px;margin:16px 0}
+.choices button{background:#f8faf9;color:#3d5260;border:1px solid #cedbdc;border-radius:4px;min-height:34px;padding:4px 12px;font-size:.9rem}
+.choices button:hover{background:#eaf2ef}
+.choices button[aria-pressed="true"]{background:#1a5965;border-color:#1a5965;color:white}
+.inline-setting{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:.93rem}.compact{margin:0}.compact button{min-height:31px}
+.sphere-split{display:grid;grid-template-columns:1.4fr 1fr;background:#f5f9f8;border:1px solid #dae5e4;border-radius:5px;align-items:center}
+.sphere-plot{height:250px;min-width:0}
+.side-read{padding:14px 19px 14px 0}
+.side-read strong{display:block;font:400 2.45rem/1.3 var(--serif);letter-spacing:-.04em;color:#155d70;font-variant-numeric:tabular-nums}
+.side-read p,.side-read small{font-size:.9rem;line-height:1.5}.side-read small{display:block;font-size:.82rem;color:var(--muted)}
+details{border-bottom:1px solid #d6e1e1;padding:0 0 10px}
+summary{color:var(--teal);cursor:pointer;font-size:.97rem;font-weight:550;padding:7px 0}
+details p{font-size:1.08rem}.source{font:.87rem var(--sans)}
+.ending{margin-top:24px}
+.source-links{display:flex;flex-wrap:wrap;gap:10px 22px;font:550 .95rem var(--sans);margin:14px 0 22px}
+.credit{font: .9rem/1.6 var(--sans);color:var(--muted)}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:20px 0 32px;color:var(--muted);font-size:.89rem}
+footer span{font-family:var(--serif);font-size:1.1rem}
+.skip{position:absolute;top:-4em;left:15px;z-index:5;padding:7px;background:white}.skip:focus{top:8px}
+@media(min-width:1550px){.hero{gap:95px}.reading-wrap{grid-template-columns:260px 1fr}}
+@media(max-width:950px){.hero{gap:28px}.cover{height:310px}h1{font-size:clamp(2.9rem,5.6vw,3.8rem)}.reading-wrap{grid-template-columns:160px minmax(0,1fr);gap:25px}.lab{padding:18px 17px 0}.readout{margin:0 -17px;padding:10px 17px}.contents a{font-size:.85rem}.sphere-plot{height:215px}.cover-head,.cover-foot{left:14px;right:14px}}
+@media(max-width:730px){html{scroll-padding-top:15px}.top-inner{height:58px;gap:12px}.top nav{gap:12px}.wordmark{font-size:1.21rem;gap:6px}.mastnote,.article-link{display:none}.paper-link{padding:6px 10px}.wrap,.top-inner{width:90vw}.hero{grid-template-columns:minmax(0,1fr);gap:24px;padding:34px 0 24px}.hero-text{max-width:580px}h1{font-size:clamp(2.85rem,8.9vw,3.9rem);max-width:12.2em;margin:14px 0}.deck{font-size:1.16rem}.byline{margin-top:16px;font-size:.85rem}.identifier{font-size:.75rem}.cover{height:clamp(225px,57vw,320px)}.reading-wrap{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:16px}.contents{border:0;border-bottom:1px solid var(--line);padding:0 0 12px}.sticky{position:static}.contents .micro{margin-bottom:8px}.contents nav{display:flex;flex-direction:row;flex-wrap:wrap;gap:4px 14px}.contents a{padding:1px 0;border:0;font-size:.85rem}.contents a.active{text-decoration:underline;text-underline-offset:4px}article section{margin-bottom:30px;padding-bottom:30px}article p{font-size:1.08rem}.plot{height:215px}.legend{gap:5px 12px}.controls.two{gap:11px 18px}.controls label{font-size:.85rem}.sphere-plot{height:195px}.choices button{padding:4px 8px}.side-read{padding-right:9px}.side-read .micro{font-size:.73rem}.side-read strong{font-size:1.9rem}.formula{font-size:1.14rem}.side-read p{font-size:.86rem}}
+@media(max-width:435px){.controls.two{grid-template-columns:1fr}.sphere-split{grid-template-columns:1fr}.sphere-plot{height:200px}.side-read{padding:0 13px 12px}.side-read p{margin:4px 0}.side-read strong{font-size:1.7rem}.choices{gap:4px}.choices button{font-size:.84rem}.lab{padding:15px 12px 0}.readout{margin:0 -12px;padding:9px 12px}.plot{height:200px}.key{font-size:.78rem}.hero{gap:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.turn-lab{padding-bottom:8px}
+.compare-table{width:100%;border-collapse:collapse;font: .94rem/1.4 var(--sans);font-variant-numeric:tabular-nums}
+.compare-table th,.compare-table td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line)}
+.compare-table th:first-child{text-align:left;padding-left:0}
+.compare-table thead th{font-size:.84rem;color:var(--muted);font-weight:550;vertical-align:bottom}
+.compare-table tbody th{font-weight:500}.compare-table tbody td:last-child{color:var(--teal);font-weight:650}
+.turn-note{color:var(--muted)}.screen-reader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:500px){.compare-table{font-size:.85rem}.compare-table th,.compare-table td{padding:9px 3px}.compare-table thead th{font-size:.78rem}}
+</style>
+
+</head>
+<body>
+<a class="skip" href="#ocean-qgt">Skip to article</a>
+<header class="top"><div class="top-inner">
+<a class="wordmark" href="#top" aria-label="Wave Geometry home"><span class="mark" aria-hidden="true">∿<i>∿</i></span>Wave Geometry</a>
+<a class="mastnote" href="https://gsriram3284.github.io/#home">Sriram Ganeshan’s homepage</a>
+<nav aria-label="Header"><a href="#ocean-qgt" class="article-link">Explore the article</a><a class="paper-link" href="https://arxiv.org/abs/2601.10695">Read the paper <span class="external" aria-hidden="true"></span></a></nav>
+</div></header>
+<main id="top">
+<div class="hero wrap">
+<div class="hero-text">
+<div class="kicker"><span class="rule"></span>Rotating shallow water</div>
+<h1>The quantum geometry of ocean waves</h1>
+<p class="deck">Two ocean waves can have the same wavelength and frequency while their currents oscillate in different directions. How different are their polarizations? The quantum geometric tensor gives a quantitative answer.</p>
+<div class="byline"><span>Paper by</span> Sriram Ganeshan <span>&amp;</span> Alan T. Dorsey</div>
+<a class="identifier" href="https://arxiv.org/abs/2601.10695">arXiv:2601.10695</a>
+</div>
+<figure class="cover">
+<div class="cover-head"><span>Surface elevation</span><i>η(x, y, t)</i></div>
+<canvas id="wave" role="img" aria-label="Wireframe surface showing the alternating crests and troughs of a localized Poincaré wave packet"></canvas>
+<div class="cover-foot"><button type="button" id="wave-play" aria-pressed="false"><span class="play-icon" aria-hidden="true"></span><span id="play-label">Play wave</span></button><span id="wave-time">t = 0.00</span></div>
+</figure>
+</div>
+<div class="reading-wrap wrap">
+<aside class="contents"><div class="sticky"><div class="micro">On this page</div>
+<nav aria-label="Article contents"><a href="#ocean-qgt">Ocean-wave polarization</a><a href="#equator">Waves at the equator</a><a href="#comparison">What the QGT adds</a><a href="#modes">The three wave bands</a><a href="#polarization">The direction sphere</a><a href="#metric">The quantum metric</a><a href="#curvature">Berry curvature</a><a href="#synthesis">What the bands tell us</a><a href="#notes">Paper &amp; sources</a></nav></div></aside>
+<article>
+<section id="ocean-qgt">
+<div class="kicker">Ocean-wave polarization</div><h2>What changes when a wave turns?</h2>
+<p>Picture two long waves passing a mooring at the same latitude, one traveling east and the other a little north of east. In the rotating shallow water model, equal wavelengths give them the same frequency on the same Poincaré band. A surface-height record alone could look identical. A current meter would still distinguish them.</p>
+<p>The eastward current, northward current and surface height each have an amplitude and a phase. Their relative amplitudes and phases define the wave’s <em>polarization</em>. The <strong>quantum geometric tensor</strong> (QGT) describes how that polarization changes as the wavevector or the Coriolis parameter varies. The word “quantum” refers to the geometry of normalized modes. The water and its motion are classical.</p>
+</section>
+<section id="equator">
+<div class="kicker">The topological starting point</div><h2>Why are waves trapped at the equator?</h2>
+<p>Earth’s rotation deflects moving water to the right in the Northern Hemisphere and to the left in the Southern Hemisphere. The parameter that measures this deflection, <i>f</i> = 2Ω sin(latitude), changes sign at the equator. Two wave families travel along this interface and decay away from it. One is the equatorial Kelvin wave. The other is the Yanai, or mixed Rossby–gravity, wave.</p>
+<p>In 2017, Pierre Delplace, J. B. Marston, and Antoine Venaille explained why these two branches occur. They examined the polarizations of waves in a uniform ocean patch, treating the two wavenumber components and <i>f</i> as three independent parameters. On a sphere surrounding the point where the three bands meet, each Poincaré band carries a <em>Chern number</em> of magnitude two, obtained by integrating its Berry curvature.</p>
+<p>When <i>f</i> varies across the equator, that integer has a consequence in physical space. As the east–west wavenumber is swept, two equatorially trapped branches cross a frequency gap in the same sense. The Kelvin and Yanai waves supply this net count. <a class="source" href="https://arxiv.org/abs/1702.07583">Delplace, Marston &amp; Venaille, <cite>Topological Origin of Equatorial Waves</cite></a></p>
+</section>
+<section id="comparison">
+<div class="kicker">The Ganeshan–Dorsey result</div><h2>What does the full tensor add?</h2>
+<p>Ganeshan and Dorsey return to the uniform, constant-<i>f</i> ocean patch and ask a local question. If the first wave turns by a few degrees, how much of its original polarization does it retain? For each of the three bands they calculate one tensor with two parts,</p>
+<div class="formula centered">Q<sub>ij</sub> = g<sub>ij</sub> + ½ i F<sub>ij</sub>.</div>
+<p>The real part <i>g</i> is the <strong>quantum metric</strong>. It predicts the loss of squared overlap between nearby polarizations. The antisymmetric part <i>F</i> is the <strong>Berry curvature</strong> in the paper’s convention. Its flux gives the Chern number used in the equatorial argument. The balanced geostrophic band brings out their distinction particularly clearly.</p>
+<div class="lab turn-lab"><div class="lab-head"><div><div class="micro">Compare the three bands</div><h3>Turn the wavevector at fixed latitude</h3></div><button class="reset" data-reset="comparison">Reset</button></div>
+<p class="task">Hold wavelength, depth and latitude fixed. Rotate the horizontal wavevector through Δφ and compare the exact loss of squared overlap with its starting mode. Each band keeps its own frequency throughout.</p>
+<div class="controls"><label>Turn angle Δφ <output for="heading-change"></output><input id="heading-change" type="range" min="0" max="60" step="1" value="10"></label></div>
+<table class="compare-table"><caption class="screen-reader">Band topology and polarization response for the same change in wavevector direction</caption><thead><tr><th scope="col">Wave band</th><th scope="col">Chern number</th><th scope="col">Metric g<sub>φφ</sub></th><th scope="col">Squared-overlap loss</th></tr></thead>
+<tbody><tr><th scope="row">Upper Poincaré</th><td>+2</td><td>¼</td><td id="turn-upper"></td></tr><tr><th scope="row">Geostrophic</th><td>0</td><td>½</td><td id="turn-balanced"></td></tr><tr><th scope="row">Lower Poincaré</th><td>−2</td><td>¼</td><td id="turn-lower"></td></tr></tbody></table>
+<p class="task turn-note">Here the gravity-wave frequency <i>c</i>|<b>k</b>| equals the local rotation frequency |<i>f</i>|. The metric predicts a loss of g<sub>φφ</sub>(Δφ)² for a small turn, with Δφ in radians. The Chern number describes the whole parameter sphere.</p></div>
+<p>At small angles, the geostrophic mode loses twice as much squared overlap as either traveling mode, even though its Berry curvature vanishes everywhere away from the crossing. The two traveling modes give the same overlap loss and opposite Berry flux. <a class="source" href="https://arxiv.org/html/2601.10695v1#S4">Ganeshan &amp; Dorsey, section IV</a></p>
+</section>
+<section id="modes">
+<div class="kicker">The wave model</div>
+<h2>The three wave bands</h2>
+<p>To see where the three polarizations come from, consider a long wave on water of uniform mean depth. A slope in the free surface accelerates water downhill. The Coriolis force turns that flow sideways. If the height and velocity oscillate together, they form a traveling inertia–gravity wave. If the pressure gradient balances the Coriolis force, a steady geostrophic flow is possible.</p>
+<p>Over a patch small enough to treat the Coriolis parameter <i>f</i> as constant, the equations admit plane waves. This is the <i>f</i>-plane approximation. A plane wave is described by its two velocity amplitudes <i>u</i> and <i>v</i> and its relative height amplitude <i>η</i>. In the paper’s dimensionless units, its three possible frequencies are</p>
+<div class="formula centered">ω<sub>±</sub> = ±√<span class="over">k<sub>x</sub>² + k<sub>y</sub>² + f²</span><span class="eq-gap"></span> ω<sub>0</sub> = 0.</div>
+<div class="lab"><div class="lab-head"><div><div class="micro">Dispersion explorer</div><h3>Open the frequency gap</h3></div><button class="reset" data-reset="modes">Reset</button></div>
+<p class="task">Set the rotation to zero, then increase it. Watch the two traveling modes at <i>kₓ</i> = 0.</p>
+<div class="legend"><span class="key blue">Upper Poincaré</span><span class="key teal dash">Geostrophic</span><span class="key orange">Lower Poincaré</span></div>
+<div class="plot"><canvas id="bands-plot" role="img" aria-label="Dispersion curves against horizontal wavenumber with the selected frequencies marked"></canvas></div>
+<div class="controls two"><label>Coriolis parameter <i>f</i><output for="rot"></output><input id="rot" type="range" min="-1" max="1" step=".01" value=".6"></label><label>Wavenumber <i>kₓ</i><output for="kx"></output><input id="kx" type="range" min="-2" max="2" step=".01" value=".8"></label></div>
+<div class="readout" id="band-result"></div></div>
+<details><summary>From a plane wave to three eigenvalues</summary>
+<p>The mean depth is <i>H</i>, and the gravity-wave speed is <i>c</i> = √(<i>gH</i>). Scale velocities by <i>c</i>, time by 1/(2Ω), and lengths by <i>c</i>/(2Ω). Then insert a wave proportional to exp[i(<i>kₓx + kᵧy − ωt</i>)] in the linearized fluid equations. The three amplitude equations read</p>
+<div class="formula lines"><span>ωu = ifv + k<sub>x</sub>η</span><span>ωv = −ifu + k<sub>y</sub>η</span><span>ωη = k<sub>x</sub>u + k<sub>y</sub>v.</span></div>
+<p>The determinant condition gives ω(ω² − kₓ² − kᵧ² − f²) = 0. In the plot, <i>kᵧ</i> = 0. The two signs label opposite-frequency solutions. The zero root is the geostrophic mode. All three meet at the origin, where an individual band loses its unique polarization.</p><a class="source" href="https://arxiv.org/html/2601.10695v1#S2">Paper, sections II–III</a></details>
+</section>
+<section id="polarization">
+<div class="kicker">Eigenmodes</div><h2>A direction selects a polarization</h2>
+<p>Collect the three controls into one vector, <b>d</b> = (<i>kₓ, kᵧ, f</i>). Its length sets the frequency scale. To see what its direction does, write the amplitudes in the basis <i>χ</i> = (<i>v, −u, iη</i>). In this basis the wave operator acts by taking a cross product, −i<b>d</b> × <i>χ</i>.</p>
+<p>A vector parallel to <b>d</b> has zero cross product, so it gives the geostrophic mode. In the tangent plane perpendicular to <b>d</b>, the two circular polarizations give the upper and lower Poincaré modes. The sphere below lives in the space of wave parameters.</p>
+<div class="lab"><div class="lab-head"><div><div class="micro">Direction sphere</div><h3>Stretch or tilt the vector</h3></div><button class="reset" data-reset="polarization">Reset</button></div>
+<div class="choices" data-band="pol" aria-label="Polarization band"></div>
+<div class="sphere-split"><div class="sphere-plot"><canvas id="polar-sphere" role="img" aria-label="Parameter direction sphere and selected polarization in the transformed basis"></canvas></div><div class="side-read"><div class="micro">Eigenfrequency</div><strong id="pol-omega"></strong><p id="pol-text"></p><small>The straight arrow is <b>d</b>. The dot marks its unit direction. Azimuth φ = 30°.</small></div></div>
+<div class="controls two"><label>Vector length <i>d</i><output for="length"></output><input id="length" type="range" min=".25" max="1.75" step=".01" value="1"></label><label>Polar angle <i>θ</i><output for="tilt"></output><input id="tilt" type="range" min="0" max="180" step="1" value="50"></label></div>
+<div class="readout" id="pol-result"></div></div>
+<details><summary>Write the three polarizations explicitly</summary><p>In the transformed basis, take the usual right-handed spherical frame (<b>e</b><sub>r</sub>, <b>e</b><sub>θ</sub>, <b>e</b><sub>φ</sub>) with <b>e</b><sub>r</sub> = <b>d</b>/d. The cross product turns <b>e</b><sub>θ</sub> into d<b>e</b><sub>φ</sub> and <b>e</b><sub>φ</sub> into −d<b>e</b><sub>θ</sub>. Diagonalizing this rotation gives</p>
+<div class="formula lines"><span>u<sub>0</sub> = e<sub>r</sub></span><span>u<sub>±</sub> = (e<sub>θ</sub> ∓ i e<sub>φ</sub>) / √2.</span></div><p>Here <i>uₘ</i> denotes the entire normalized mode. The transverse circle shows the real part of its complex polarization as the overall phase advances, with a common display scale for both bands.</p><a class="source" href="https://arxiv.org/html/2601.10695v1#S3">Paper, equations 13–21</a></details>
+</section>
+<section id="metric">
+<div class="kicker">State distinguishability</div><h2>How far does a polarization move?</h2>
+<p>Take two nearby settings and compare the normalized modes in the same band. The squared overlap is one for identical polarizations up to phase. Its loss, 1 − |⟨u|u′⟩|², gives a measurable meaning to “different.” For a small change, the Fubini–Study metric predicts this loss to quadratic order.</p>
+<div class="formula centered">ds<sub>m</sub>² = C<sub>m</sub> (dθ² + sin²θ dφ²), <span class="nowrap"> C<sub>m</sub> = (2 − m²)/2.</span></div>
+<p>A radial displacement leaves the direction fixed, so its metric length is zero. Here θ and φ are angles on the parameter sphere, and m = +1, 0, −1 labels the upper, balanced and lower bands. Stretch the vector along a ray, then try a finite tilt. Only the tilt opens a gap between the exact overlap loss and its local quadratic approximation.</p>
+<div class="lab"><div class="lab-head"><div><div class="micro">Overlap experiment</div><h3>Compare two nearby states</h3></div><button class="reset" data-reset="metric">Reset</button></div>
+<div class="choices" data-band="metric" aria-label="Metric band"></div>
+<div class="inline-setting"><span>Displacement</span><div class="choices compact" data-group="motion" aria-label="Displacement"><button data-value="tilt">Tilt</button><button data-value="stretch">Stretch</button></div></div>
+<div class="legend"><span class="key blue">Exact overlap loss</span><span class="key orange dash">Metric prediction</span></div>
+<div class="plot"><canvas id="metric-plot" role="img" aria-label="Exact loss of squared overlap and local quadratic prediction versus displacement"></canvas></div>
+<div class="controls"><label><span id="step-label">Angular displacement Δθ</span><output for="step"></output><input id="step" type="range" min="0" max="90" step="1" value="20"></label></div>
+<div class="readout" id="metric-result"></div></div>
+<details><summary>Assemble the quantum geometric tensor</summary><p>Differentiate a normalized eigenmode with respect to each control. Project away the component parallel to the original mode to eliminate the arbitrary phase. The inner products between the remaining derivatives form the tensor</p>
+<div class="formula lines"><span>Q<sub>ij</sub> = ⟨∂<sub>i</sub>u | (1 − |u⟩⟨u|) | ∂<sub>j</sub>u⟩.</span><span>g<sub>ij</sub> = C<sub>m</sub> (δ<sub>ij</sub> − d̂<sub>i</sub>d̂<sub>j</sub>) / d².</span></div>
+<p>The second expression is its real part. The projector in parameter space removes radial changes. For a pure tilt through angle α, the exact squared overlaps are cos²α for the balanced mode and cos⁴(α/2) for either traveling mode. Expanding each around α = 0 gives the two metric coefficients.</p><a class="source" href="https://arxiv.org/html/2601.10695v1#S4">Paper, equations 26, 41 and 49</a></details>
+</section>
+<section id="curvature">
+<div class="kicker">Band topology</div><h2>Count the Berry flux</h2>
+<p>Carry a polarization slowly around a closed loop of parameter directions. Once the ordinary oscillation is accounted for, the wave can retain a geometric phase. Draw the loop along a latitude of the direction sphere. The enclosed solid angle tells you how much Berry flux threads the cap.</p>
+<div class="formula centered">Φ<sub>cap</sub> = 2πm (1 − cos θ), <span class="nowrap"> ℂ<sub>m</sub> = Φ<sub>sphere</sub> / 2π = 2m.</span></div>
+<p>Start with a hemisphere, then grow the cap to the whole sphere. At 180° the cap closes around the band crossing and its flux divided by 2π gives the Chern number. Switch between the traveling bands to reverse the flux, or select the geostrophic band and compare its zero flux with its finite metric.</p>
+<div class="lab"><div class="lab-head"><div><div class="micro">Berry flux explorer</div><h3>Sweep out a spherical cap</h3></div><button class="reset" data-reset="curvature">Reset</button></div>
+<div class="choices" data-band="flux" aria-label="Berry curvature band"></div>
+<div class="sphere-split"><div class="sphere-plot"><canvas id="flux-sphere" role="img" aria-label="Direction sphere with the cap enclosed by the selected latitude shaded"></canvas></div><div class="side-read"><div class="micro">Enclosed flux / 2π</div><strong id="flux-number"></strong><p id="flux-caption"></p><small>Positive orientation is outward.</small></div></div>
+<div class="controls"><label>Cap opening angle <i>θ</i><output for="cap"></output><input id="cap" type="range" min="0" max="180" step="1" value="90"></label></div><div class="readout" id="flux-result"></div></div>
+<details><summary>From the local curvature to the integer</summary><p>With the signed band convention of the paper’s Table 2, the curvature field in parameter space is <b>B</b><sub>m</sub> = m<b>d</b>/d³. A fixed-<i>f</i> slice samples its vertical component F<sub>kₓkᵧ</sub> = mf/d³. On the direction sphere the flux element is m sin θ dθ dφ. Integrating over all azimuths and from the north pole to the selected rim gives the cap formula above.</p>
+<p>The radial field falls off as 1/d². A sphere of twice the radius has four times the area, so its total flux stays fixed provided it still encloses the three-band crossing.</p><a class="source" href="https://arxiv.org/html/2601.10695v1#S4">Paper, equations 44 and 59–61</a></details>
+</section>
+<section id="synthesis">
+<div class="kicker">Ocean-wave geometry</div><h2>What the three bands tell us</h2>
+<p>The equatorial argument counts wave branches using the Berry flux through a surface enclosing the band crossing. The metric answers the mooring question by comparing the actual patterns of current and height. A geostrophic flow makes the distinction tangible. Its frequency stays at zero as the wavevector turns, yet the direction of the current required to balance the surface slope changes. That change of polarization has a finite geometric length.</p>
+<details id="tank-outlook"><summary>Experimental outlook · a proposed rotating-tank measurement</summary>
+<div id="spectroscopy">
+<p>The authors propose preparing a mode in a rotating tank, weakly modulating two controls at the same frequency, and varying their relative phase. A resonant drive transfers amplitude to other bands. Weight the transition spectrum by 1/ω² and integrate over positive drive frequencies. This supplies the inverse squared gaps that also occur in the quantum geometric tensor.</p>
+<p>In the proposed protocol, two in-phase drives pick out a metric component. A quarter-cycle shift picks out curvature. The experiment below plots the signed interference contribution for a pair of drives along <i>kₓ</i> and <i>kᵧ</i>, using the phase convention of equation 69.</p>
+<div class="lab"><div class="lab-head"><div><div class="micro">Drive phase experiment</div><h3>Separate metric and curvature</h3></div><button class="reset" data-reset="spectroscopy">Reset</button></div>
+<div class="choices" data-band="drive" aria-label="Spectroscopy band"></div>
+<div class="legend"><span class="key blue">Combined signal</span><span class="key teal dash">Metric term</span><span class="key orange dash">Curvature term</span></div>
+<div class="plot"><canvas id="drive-plot" role="img" aria-label="Normalized signed interference signal and its two contributions as a function of drive phase"></canvas></div>
+<div class="controls"><label>Relative drive phase <i>φ</i><output for="phase"></output><input id="phase" type="range" min="-180" max="180" step="1" value="45"></label></div><div class="readout" id="drive-result"></div></div>
+<details><summary>Read the signal and its units</summary><p>We fix (kₓ, kᵧ, f) = (1, 1, 1), so d = √3. The plotted quantity is the cross term in the integrated response divided by πAₓAᵧ/2, where Aₓ and Aᵧ are the modulation amplitudes. The individual drive backgrounds are removed. The signed quantity can therefore cross zero.</p>
+<div class="formula centered">S(φ) = g<sub>xy</sub> cos φ + ½ F<sub>xy</sub> sin φ.</div>
+<p>At these controls g<sub>xy</sub> = −C<sub>m</sub>/9 and F<sub>xy</sub> = m/(3√3). Averaging the signals at +φ and −φ isolates the even metric term. Their half-difference isolates the odd curvature term.</p><a class="source" href="https://arxiv.org/html/2601.10695v1#S5">Paper, equations 62–69</a></details>
+</div></details>
+</section>
+<section id="notes" class="notes"><div class="kicker">Further reading</div><h2>Paper &amp; sources</h2>
+<p>Pierre Delplace, J. B. Marston, and Antoine Venaille (2017) give the bulk–equator argument and the Kelvin and Yanai dispersion branches. <a href="https://arxiv.org/abs/1702.07583"><cite>Topological Origin of Equatorial Waves</cite></a></p>
+<p>Sriram Ganeshan and Alan T. Dorsey, <cite>Quantum geometry of the rotating shallow water model</cite> (2026). The experiments use the dimensionless linear model and the signed curvature in Table 2. All plots are calculated in your browser.</p>
+<div class="source-links"><a href="https://arxiv.org/html/2601.10695v1">Full text</a><a href="https://arxiv.org/pdf/2601.10695">Paper PDF</a><a href="./qgt.html" download="qgt.html">Download site source</a></div>
+<p class="credit">The interactive article format follows Andrey Gromov’s <a href="https://www.gromov.ai/research/grokking-modular-arithmetic">Grokking Modular Arithmetic</a>.</p></section>
+</article>
+</div>
+</main><footer class="wrap"><a href="https://gsriram3284.github.io/#home">Sriram Ganeshan’s homepage</a><a href="#top">Back to top</a></footer>
+<script>
+"use strict";
+const Geometry = (() => {
+  const rad = degrees => degrees * Math.PI / 180;
+  const scale = band => (2 - band * band) / 2;
+  const gap = (kx, ky, f) => Math.hypot(kx, ky, f);
+  function overlap(band, degrees, radial) {
+    if (radial) return [0, 0];
+    const angle = rad(degrees);
+    const loss = band === 0 ? Math.sin(angle) ** 2 :
+      Math.sin(angle / 2) ** 2 * (1 + Math.cos(angle / 2) ** 2);
+    return [loss, scale(band) * angle ** 2];
+  }
+  function cap(band, degrees) {
+    const normalizedArea = 2 * Math.sin(rad(degrees) / 2) ** 2;
+    return { fraction: normalizedArea / 2, flux: band * normalizedArea };
+  }
+  function drive(band, degrees) {
+    const phase = rad(degrees);
+    const metric = -scale(band) * Math.cos(phase) / 9;
+    const curvature = band * Math.sin(phase) / (6 * Math.sqrt(3));
+    return { metric, curvature, signal: metric + curvature };
+  }
+  return { rad, scale, gap, overlap, cap, drive };
+})();
+
+const Draw = (() => {
+  const ink = "#395664", teal = "#16737a", blue = "#1c659f", orange = "#b55936";
+  function setup(canvas) {
+    const width = canvas.clientWidth, height = canvas.clientHeight;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.round(width * ratio), h = Math.round(height * ratio);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    return { ctx, width, height };
+  }
+  function path(ctx, points, color, weight = 1, dash = []) {
+    if (points.length < 2) return;
+    ctx.beginPath(); ctx.moveTo(...points[0]);
+    for (let i = 1; i < points.length; i++) ctx.lineTo(...points[i]);
+    ctx.strokeStyle = color; ctx.lineWidth = weight; ctx.setLineDash(dash); ctx.stroke(); ctx.setLineDash([]);
+  }
+  function arrow(ctx, a, b, color, width = 2) {
+    const angle = Math.atan2(b[1] - a[1], b[0] - a[0]), size = 7;
+    path(ctx, [a,b], color, width);
+    ctx.beginPath(); ctx.moveTo(...b);
+    ctx.lineTo(b[0] - size * Math.cos(angle - .48), b[1] - size * Math.sin(angle - .48));
+    ctx.lineTo(b[0] - size * Math.cos(angle + .48), b[1] - size * Math.sin(angle + .48));
+    ctx.closePath(); ctx.fillStyle = color; ctx.fill();
+  }
+  function dot(ctx, point, color, radius = 4) {
+    ctx.beginPath(); ctx.arc(...point, radius, 0, 2 * Math.PI); ctx.fillStyle = color; ctx.fill();
+    ctx.strokeStyle = "white"; ctx.lineWidth = 1.15; ctx.stroke();
+  }
+  function label(ctx, str, x, y, align = "left", color = ink) {
+    ctx.fillStyle = color; ctx.font = "12px system-ui, sans-serif"; ctx.textAlign = align; ctx.fillText(str, x, y);
+  }
+  function chart(canvas, options) {
+    const { ctx, width, height } = setup(canvas);
+    const { xRange, yRange, xTicks, yTicks, lines, sample, xTitle, yTitle } = options;
+    const left = 48, right = width - 12, top = 23, bottom = height - 36;
+    const px = x => left + (right - left) * (x - xRange[0]) / (xRange[1] - xRange[0]);
+    const py = y => bottom - (bottom - top) * (y - yRange[0]) / (yRange[1] - yRange[0]);
+    for (const t of yTicks) {
+      path(ctx, [[left, py(t)], [right, py(t)]], t === 0 ? "#b6c9ca" : "#e0e9e8");
+      label(ctx, String(t).replace("-", "−"), left - 7, py(t) + 4, "right");
+    }
+    for (const t of xTicks) {
+      path(ctx, [[px(t), top], [px(t), bottom]], "#e4ebeb", 1, [2,4]);
+      label(ctx, String(t).replace("-", "−"), px(t), bottom + 15, "center");
+    }
+    label(ctx, yTitle, left, 13); label(ctx, xTitle, (left + right) / 2, height - 2, "center");
+    ctx.save(); ctx.beginPath(); ctx.rect(left - 1, top - 1, right - left + 2, bottom - top + 2); ctx.clip();
+    for (const line of lines) {
+      const points = Array.from({ length:201 }, (_, i) => {
+        const x = xRange[0] + i * (xRange[1] - xRange[0]) / 200;
+        return [px(x), py(line.fn(x))];
+      });
+      path(ctx, points, line.color, line.width || 2.2, line.dash || []);
+    }
+    ctx.restore();
+    path(ctx, [[px(sample),top],[px(sample),bottom]], "#6c838c", 1, [3,4]);
+    const markers = lines.filter(line => line.mark !== false);
+    for (const line of markers) dot(ctx, [px(sample), py(line.fn(sample))], line.color);
+  }
+  function sphere(canvas, mode, band, degrees, length = 1) {
+    const { ctx, width, height } = setup(canvas);
+    const R = Math.min(width * .32, height * (mode === "cap" ? .35 : .28)), cx = width * .48, cy = height * .52;
+    // A fixed oblique camera, with +f pointing up and +kx to the right.
+    const az = Geometry.rad(-46), el = Geometry.rad(17);
+    const ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el);
+    const project = ([x,y,z]) => [cx + R * (-sa*x + ca*y), cy - R * (-se*ca*x - se*sa*y + ce*z)];
+    const front = ([x,y,z]) => ce*ca*x + ce*sa*y + se*z;
+    const xyz = (theta, phi) => [Math.sin(theta)*Math.cos(phi),Math.sin(theta)*Math.sin(phi),Math.cos(theta)];
+    function curve(fn, start, end, color, weight, hidden = false, dash = []) {
+      let points = [];
+      for(let i=0;i<=140;i++) {
+        const p = fn(start + (end-start)*i/140);
+        if (hidden || front(p) >= -.012) points.push(project(p));
+        else { path(ctx, points, color, weight, dash); points = []; }
+      }
+      path(ctx, points, color, weight, dash);
+    }
+    const gradient = ctx.createRadialGradient(cx-R*.3,cy-R*.3,R*.08,cx,cy,R);
+    gradient.addColorStop(0,"#ffffff"); gradient.addColorStop(1,"#d6e8e8");
+    ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fillStyle=gradient;ctx.fill();ctx.strokeStyle="#9bbbc0";ctx.stroke();
+    const theta = Geometry.rad(degrees), tau = 2*Math.PI;
+    if (mode === "cap" && theta > 0) {
+      const rows = Math.max(1,Math.ceil(degrees/4)), cols = 84;
+      const paint = band === 0 ? "#b7c8c6" : band > 0 ? "#78bbce" : "#dfa98b";
+      // Only the visible hemisphere contributes to each projected surface patch.
+      ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,tau);ctx.clip();
+      for(let i=0;i<rows;i++) for(let j=0;j<cols;j++) {
+        const a = theta*i/rows, b=theta*(i+1)/rows, p=tau*j/cols, q=tau*(j+1)/cols;
+        if(front(xyz((a+b)/2,(p+q)/2))<0) continue;
+        const pts=[xyz(a,p),xyz(b,p),xyz(b,q),xyz(a,q)].map(project);
+        ctx.beginPath();ctx.moveTo(...pts[0]);pts.slice(1).forEach(v=>ctx.lineTo(...v));ctx.closePath();ctx.fillStyle=paint;ctx.fill();ctx.lineWidth=.5;ctx.strokeStyle=paint;ctx.stroke();
+      }
+      ctx.restore();
+    }
+    for(let i=1;i<12;i++) curve(p=>xyz(i*Math.PI/12,p),0,tau,"#73969c",.6);
+    for(let i=0;i<16;i++) curve(t=>xyz(t,i*tau/16),0,Math.PI,"#73969c",.6);
+    curve(p=>xyz(Math.PI/2,p),0,tau,"#638e95",1);
+    const z=project([0,0,1.27]);label(ctx,"f",z[0],z[1],"center");
+    const xp=project([1.3,0,0]), yp=project([0,1.3,0]);
+    label(ctx,"kₓ",xp[0]+4,xp[1]+7); label(ctx,"kᵧ",yp[0]+3,yp[1]-3);
+    if(mode === "cap") {
+      const color = band<0?orange:band>0?blue:ink;
+      curve(p=>xyz(theta,p),0,tau,color,1,true,[2,4]);
+      curve(p=>xyz(theta,p),0,tau,color,2.6);
+      if(degrees===0||degrees===180) dot(ctx,project(xyz(theta,0)),color);
+      return;
+    }
+    const phi=Geometry.rad(30), n=xyz(theta,phi), a=[Math.cos(theta)*Math.cos(phi), Math.cos(theta)*Math.sin(phi),-Math.sin(theta)], b=[-Math.sin(phi),Math.cos(phi),0];
+    const scaled=(vec,s)=>vec.map(v=>v*s);
+    const tip=project(scaled(n,length));
+    arrow(ctx,[cx,cy],tip,band===0?teal:ink,2.1);dot(ctx,project(n),ink,3.2);
+    if(band!==0) {
+      const circle = t => project(a.map((v,i)=> n[i]+.33*(v*Math.cos(t)+band*b[i]*Math.sin(t))));
+      const points=Array.from({length:85},(_,i)=>circle(i*tau/84));
+      path(ctx,points,band>0?blue:orange,2.6);
+      arrow(ctx,circle(.72),circle(1.03),band>0?blue:orange,2.5);
+    }
+  }
+  return { chart, sphere, setup, path, label, blue, teal, orange };
+})();
+
+const WavePacket = (() => {
+  const nx=86, ny=55, span=4.65, f=.60;
+  const components=[], faces=[], heights=new Float32Array((nx+1)*(ny+1));
+  // Each Fourier term has the positive Poincaré dispersion. The weighted sum is an exact linear packet.
+  for(let ix=-3;ix<=3;ix++) for(let iy=-3;iy<=3;iy++) {
+    const kx=2.35+.43*ix, ky=.5+.43*iy, weight=Math.exp(-.37*(ix*ix+iy*iy));
+    const cosPhase=new Float32Array(heights.length),sinPhase=new Float32Array(heights.length);
+    for(let i=0;i<=nx;i++) for(let j=0;j<=ny;j++) {
+      const x=span*(2*i/nx-1), y=span*(2*j/ny-1), phase=kx*(x+.7)+ky*y;
+      const k=i*(ny+1)+j;cosPhase[k]=weight*Math.cos(phase);sinPhase[k]=weight*Math.sin(phase);
+    }
+    components.push({omega:Geometry.gap(kx,ky,f),weight,cosPhase,sinPhase});
+  }
+  for(let i=0;i<nx;i++) for(let j=0;j<ny;j++) faces.push({i,j,depth:.37*i/nx-.93*j/ny});
+  faces.sort((a,b)=>a.depth-b.depth);
+  const norm=components.reduce((sum,c)=>sum+c.weight,0);
+  function draw(canvas, t) {
+    const {ctx,width:w,height:h}=Draw.setup(canvas);
+    const s=Math.min(w/12.7,h/7.45), center=[w*.495,h*.53];
+    const project=(x,y,z)=>[center[0]+s*(.93*x+.37*y),center[1]+s*(.17*x-.427*y-.89*z)];
+    heights.fill(0);
+    for(const c of components){
+      const co=Math.cos(c.omega*t)*2.35/norm,si=Math.sin(c.omega*t)*2.35/norm;
+      for(let i=0;i<heights.length;i++) heights[i]+=co*c.cosPhase[i]+si*c.sinPhase[i];
+    }
+    // Project a light ruled floor below the packet.
+    for(let i=-5;i<=5;i++){
+      Draw.path(ctx,[project(i,-5,-.6),project(i,5,-.6)],"#b8d4d9",.6);
+      Draw.path(ctx,[project(-5,i,-.6),project(5,i,-.6)],"#b8d4d9",.6);
+    }
+    const vertices=[];
+    for(let i=0;i<=nx;i++) for(let j=0;j<=ny;j++) vertices.push(project(span*(2*i/nx-1),span*(2*j/ny-1),heights[i*(ny+1)+j]));
+    ctx.lineJoin="round";
+    for(const {i,j} of faces){
+      const p=i*(ny+1)+j, b=p+ny+1;
+      const slope=(heights[b]-heights[p])*nx/(2*span);
+      const shade=Math.max(0,Math.min(1,.61+.33*Math.tanh(-.85*slope)+.055*heights[p]));
+      const color='rgb('+Math.round(10+165*shade)+','+Math.round(66+151*shade)+','+Math.round(100+123*shade)+')';
+      ctx.beginPath();ctx.moveTo(...vertices[p]);ctx.lineTo(...vertices[b]);ctx.lineTo(...vertices[b+1]);ctx.lineTo(...vertices[p+1]);ctx.closePath();
+      ctx.fillStyle=color;ctx.fill();ctx.strokeStyle="rgba(22,84,109,.51)";ctx.lineWidth=.46;ctx.stroke();
+    }
+    const x=project(5,-4.9,-.68), y=project(-4.9,5,-.68);
+    Draw.label(ctx,"x",x[0],x[1]+11,"center","#3f6672");Draw.label(ctx,"y",y[0]-7,y[1]-2,"right","#3f6672");
+  }
+  return {draw};
+})();
+</script>
+<script>
+"use strict";
+(() => {
+  const el = id => document.getElementById(id);
+  const num = id => Number(el(id).value);
+  const fmt = (n, digits=2) => (Math.abs(n) < .5 * 10 ** -digits ? 0 : n).toFixed(digits).replace("-", "−");
+  const signed = (n,digits=2) => (n > .5 * 10 ** -digits ? "+" : "") + fmt(n,digits);
+  const bandNames = {1:"Upper Poincaré",0:"Geostrophic","-1":"Lower Poincaré"};
+  const bands = {pol:1, metric:1, flux:1, drive:1};
+  let radial = false;
+  const {blue,teal,orange} = Draw;
+  function report(id, pairs) {
+    el(id).replaceChildren(...pairs.map(([key,value])=>{
+      const span=document.createElement("span"), b=document.createElement("b");
+      span.append(key+" "); b.textContent=value;span.append(b);return span;
+    }));
+  }
+  function out(id,value) {document.querySelector('output[for="'+id+'"]').value = value;}
+  function choices() {
+    for(const group of document.querySelectorAll("[data-band]")){
+      const key=group.dataset.band;
+      group.setAttribute("role","group");
+      [1,0,-1].forEach(band=>{
+        const button=document.createElement("button"); button.type="button";button.textContent=bandNames[band];
+        button.dataset.value=String(band);button.setAttribute("aria-pressed",String(bands[key]===band));
+        button.addEventListener("click",()=>{bands[key]=band;update(group.closest("section, #spectroscopy").id);});
+        group.append(button);
+      });
+    }
+    document.querySelector('[data-group="motion"]').setAttribute("role","group");
+    for (const button of document.querySelectorAll('[data-group="motion"] button')) {
+      button.addEventListener("click",()=>{
+        const next = button.dataset.value==="stretch";
+        if (radial === next) return;
+        radial=next;el("step").value=radial?45:20;update("metric");
+      });
+    }
+  }
+  function sync(container,selected) {
+    for(const button of document.querySelectorAll(container+" button"))
+      button.setAttribute("aria-pressed",String(button.dataset.value===String(selected)));
+  }
+  function dispersion() {
+    const f=num("rot"),k=num("kx"),d=Geometry.gap(k,0,f);
+    out("rot",fmt(f));out("kx",fmt(k));
+    Draw.chart(el("bands-plot"),{xRange:[-2,2],yRange:[-2.4,2.4],xTicks:[-2,-1,0,1,2],yTicks:[-2,-1,0,1,2],
+      xTitle:"Wavenumber kₓ   (kᵧ = 0)",yTitle:"Frequency ω",sample:k,
+      lines:[{fn:x=>Geometry.gap(x,0,f),color:blue},{fn:x=>-Geometry.gap(x,0,f),color:orange},{fn:()=>0,color:teal,dash:[7,4]}]});
+    report("band-result",d===0?[["ω₊ = ω₀ = ω₋ =","0  ·  three-band crossing"]]:[["ω₊ =",fmt(d)],["ω₀ =","0"],["ω₋ =",fmt(-d)],["Gap at kₓ = 0:",fmt(2*Math.abs(f))]]);
+  }
+  function polarization(){
+    const m=bands.pol,d=num("length"),t=num("tilt"),theta=Geometry.rad(t),phi=Geometry.rad(30);
+    out("length",fmt(d));out("tilt",t+"°");sync('[data-band="pol"]',m);
+    Draw.sphere(el("polar-sphere"),"polar",m,t,d);
+    el("pol-omega").textContent="ω = "+signed(m*d);
+    el("pol-text").textContent=m===0?"The balanced polarization points along the parameter vector. Its eigenfrequency stays at zero.":
+      "The "+(m>0?"blue":"copper")+" circle traces the "+(m>0?"upper":"lower")+" mode’s transverse polarization. Its arrow shows the sense of increasing complex phase.";
+    report("pol-result",[["kₓ =",fmt(d*Math.sin(theta)*Math.cos(phi))],["kᵧ =",fmt(d*Math.sin(theta)*Math.sin(phi))],["f =",fmt(d*Math.cos(theta))]]);
+  }
+  function metric(){
+    const m=bands.metric,step=num("step");
+    const amount=radial?step/90+.5:step;
+    const xRange=radial?[.5,1.5]:[0,90];
+    sync('[data-band="metric"]',m);sync('[data-group="motion"]',radial?"stretch":"tilt");
+    const get=x=>Geometry.overlap(m,x,radial);
+    el("step-label").textContent=radial?"Length ratio d′/d":"Angular displacement Δθ";
+    el("step").setAttribute("aria-valuetext",radial?fmt(amount)+" times the initial length":step+" degrees");
+    out("step",radial?fmt(amount)+"×":step+"°");
+    const ymax=radial?.12:(m===0?2.55:1.3);
+    const yt=radial?[0,.04,.08,.12]:(m===0?[0,.5,1,1.5,2,2.5]:[0,.25,.5,.75,1,1.25]);
+    Draw.chart(el("metric-plot"),{xRange,yRange:[radial?-.01:-.03,ymax],xTicks:radial?[.5,.75,1,1.25,1.5]:[0,15,30,45,60,75,90],yTicks:yt,
+      xTitle:radial?"Length ratio d′/d":"Angular displacement Δθ (degrees)",yTitle:"Squared-overlap loss",sample:amount,
+      lines:[{fn:x=>get(x)[0],color:blue,width:3},{fn:x=>get(x)[1],color:orange,dash:[6,5],width:2}]});
+    const [loss,estimate]=get(amount);report("metric-result",[["Exact loss",fmt(loss,4)],["Metric prediction",fmt(estimate,4)],["Cₘ =",fmt(Geometry.scale(m),1)]]);
+  }
+  function curvature(){
+    const m=bands.flux,t=num("cap"),{fraction,flux}=Geometry.cap(m,t);
+    out("cap",t+"°");sync('[data-band="flux"]',m);Draw.sphere(el("flux-sphere"),"cap",m,t);
+    el("flux-number").textContent=signed(flux);
+    el("flux-caption").textContent=t===180?"The cap covers the closed sphere. Its normalized flux equals the Chern number.":
+      m===0?"The cap grows in area, but the geostrophic band carries zero Berry flux.":"The rim bounds an open cap. Its flux changes continuously as the rim moves.";
+    report("flux-result",[["Sphere covered",fmt(100*fraction,1)+"%"],["Whole-sphere Chern number",signed(2*m,0)]]);
+  }
+  function comparison(){
+    const turn = num("heading-change");
+    out("heading-change", turn + "°");
+    // For c|k| = |f|, sin²θ = cos²θ = 1/2 on the parameter sphere.
+    const dotProduct = (1 + Math.cos(Geometry.rad(turn))) / 2;
+    const separation = Math.acos(dotProduct) * 180 / Math.PI;
+    const loss = band => fmt(100 * Geometry.overlap(band, separation, false)[0], 2) + "%";
+    el("turn-upper").textContent = el("turn-lower").textContent = loss(1);
+    el("turn-balanced").textContent = loss(0);
+  }
+  function spectroscopy(){
+    if(!el("tank-outlook").open)return;
+    const m=bands.drive,p=num("phase"),get=v=>Geometry.drive(m,v);
+    out("phase",p+"°");sync('[data-band="drive"]',m);
+    Draw.chart(el("drive-plot"),{xRange:[-180,180],yRange:[-.125,.125],xTicks:[-180,-90,0,90,180],yTicks:[-.1,-.05,0,.05,.1],
+      xTitle:"Relative drive phase φ (degrees)",yTitle:"Normalized cross term",sample:p,
+      lines:[{fn:x=>get(x).signal,color:blue,width:3},{fn:x=>get(x).metric,color:teal,dash:[7,4],mark:false},{fn:x=>get(x).curvature,color:orange,dash:[3,4],mark:false}]});
+    const v=get(p);report("drive-result",[["Metric",fmt(v.metric,4)],["Curvature",fmt(v.curvature,4)],["Sum",fmt(v.signal,4)]]);
+  }
+  el("tank-outlook").addEventListener("toggle",spectroscopy);
+  const render={comparison,modes:dispersion,polarization,metric,curvature,spectroscopy};
+  function update(id){render[id]();}
+  const groupKey={polarization:"pol",metric:"metric",curvature:"flux",spectroscopy:"drive"};
+  for(const button of document.querySelectorAll("[data-reset]"))button.addEventListener("click",()=>{
+    const id=button.dataset.reset;
+    for(const input of el(id).querySelectorAll('input[type="range"]'))input.value=input.defaultValue;
+    if(groupKey[id])bands[groupKey[id]]=1;if(id==="metric")radial=false;
+    update(id);
+  });
+  choices();
+  for(const [id,fn] of Object.entries(render)){
+    for(const slider of el(id).querySelectorAll("input"))slider.addEventListener("input",fn);
+    fn();
+  }
+  const wave=el("wave"),play=el("wave-play");
+  let time=0,playing=false,previous=0,frame=0,nextDraw=0;
+  function playState(state){
+    playing=state;play.setAttribute("aria-pressed",String(state));el("play-label").textContent=state?"Pause wave":time>=5?"Replay wave":"Play wave";
+    if(!state)cancelAnimationFrame(frame);
+  }
+  function drawWave(){WavePacket.draw(wave,time);el("wave-time").textContent="t = "+time.toFixed(2);}
+  function animate(now){
+    if(!playing)return;
+    if(previous)time=Math.min(5,time+Math.min((now-previous)/1000,.1)*.75);
+    previous=now;
+    if(now>=nextDraw||time>=5){drawWave();nextDraw=now+50;}
+    if(time>=5)playState(false);else frame=requestAnimationFrame(animate);
+  }
+  play.addEventListener("click",()=>{
+    if(playing){playState(false);return;}
+    if(time>=5)time=0;playState(true);previous=0;nextDraw=0;frame=requestAnimationFrame(animate);
+  });
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)playState(false);});
+  drawWave();
+  let resizeFrame=0;
+  function redraw(){
+    cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{drawWave();Object.values(render).forEach(fn=>fn());});
+  }
+  if("ResizeObserver" in window){
+    const observer=new ResizeObserver(redraw);
+    document.querySelectorAll("canvas").forEach(canvas=>observer.observe(canvas));
+  }else window.addEventListener("resize",redraw);
+  const links=Array.from(document.querySelectorAll(".contents nav a"));
+  function track(){
+    const current=links.reduce((active,link)=>document.querySelector(link.hash).getBoundingClientRect().top<innerHeight*.27?link:active,links[0]);
+    const atEnd=window.scrollY+innerHeight>=document.documentElement.scrollHeight-3;
+    for(const link of links){
+      const active=link===(atEnd?links[links.length-1]:current);link.classList.toggle("active",active);
+      if(active)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");
+    }
+  }
+  track();let tracking=false;
+  window.addEventListener("scroll",()=>{if(!tracking){tracking=true;requestAnimationFrame(()=>{track();tracking=false;});}},{passive:true});
+})();
+</script>
+</body></html>
